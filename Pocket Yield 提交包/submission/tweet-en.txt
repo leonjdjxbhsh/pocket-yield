@@ -1,0 +1,15 @@
+Pocket Yield turns DeFi yield into a savings-account-style flow.
+
+Instead of asking users to decode vaults, bridges, and routes, it lets them pick a comfort level, recommends a vault using live LI.FI Earn data, and explains the Composer route in plain language before execution.
+
+Track: DeFi UX Challenge
+
+Demo:
+[insert demo link]
+
+Repo:
+[insert repo link]
+
+Built with LI.FI Earn discovery + portfolio data and LI.FI Composer execution.
+
+@lifiprotocol @kenny_io

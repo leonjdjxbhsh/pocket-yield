@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pocket Yield | One calm screen between your wallet and yield</title>
+    <meta
+      name="description"
+      content="A DeFi Mullet Hackathon build that makes yield feel like moving money into a savings pocket."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DeFi Mullet Hackathon · Track 3</p>
+          <h1>Pocket Yield</h1>
+          <p class="lede">One calm screen between your wallet and yield.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill">Savings account UX / 像存钱一样简单</span>
+          <button id="connectButton" class="primary-button">Connect wallet</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="section-kicker">Why this can win / 为什么它有机会赢</p>
+            <h2>Hide the mullet. Keep the yield.</h2>
+            <p>
+              Users pick a comfort level, drop in a token they already hold, and get a Composer route that can swap,
+              bridge, and deposit behind the scenes. The product layer translates vault jargon into plain language.
+            </p>
+          </div>
+          <div id="statsGrid" class="stats-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="story-band">
+          <article class="story-card">
+            <p class="section-kicker">01 / Start Simple</p>
+            <h3>Bring the token you already have</h3>
+            <p>No vault taxonomy quiz. No protocol safari. Start from your wallet, not from DeFi jargon.</p>
+          </article>
+          <article class="story-card">
+            <p class="section-kicker">02 / Explain First</p>
+            <h3>See why this pocket fits</h3>
+            <p>Pocket Yield turns live Earn metadata into a plain-language recommendation with reasons and warnings.</p>
+          </article>
+          <article class="story-card">
+            <p class="section-kicker">03 / Execute Calmly</p>
+            <h3>Let Composer do the plumbing</h3>
+            <p>The route preview is live. Swap, bridge, and deposit complexity stays in the back where it belongs.</p>
+          </article>
+        </section>
+
+        <section class="grid-three">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Step 1</p>
+                <h3>Pick your comfort level</h3>
+              </div>
+              <span class="mini-pill">3 taps / 三步完成</span>
+            </div>
+            <div id="profiles" class="profile-list" aria-live="polite"></div>
+          </article>
+
+          <article class="panel panel-form">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Step 2</p>
+                <h3>Tell us what you hold</h3>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="field-label">From chain / 来自链</span>
+              <select id="chainSelect"></select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Token / 币种</span>
+              <select id="tokenSelect"></select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Amount / 数量</span>
+              <input id="amountInput" inputmode="decimal" placeholder="0.25" value="0.25" />
+            </label>
+
+            <div class="inline-actions">
+              <button id="previewButton" class="secondary-button">Refresh quote</button>
+              <button id="depositButton" class="primary-button">Approve & deposit</button>
+            </div>
+
+            <p id="walletStatus" class="small-note">Wallet not connected yet. Preview mode is still available.</p>
+          </article>
+
+          <article class="panel panel-quote">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Step 3</p>
+                <h3>See the route in human language</h3>
+              </div>
+            </div>
+
+            <div id="quoteSummary" class="quote-summary empty-state">
+              Connect a wallet or refresh the quote to see the route, fees, and expected vault shares.
+            </div>
+            <div id="routeSteps" class="route-steps"></div>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Selected vault / 当前目标</p>
+                <h3>Why this recommendation</h3>
+              </div>
+            </div>
+            <div id="vaultStory" class="vault-story empty-state">Pick a strategy card to load the recommendation.</div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Live positions / 当前持仓</p>
+                <h3>Portfolio snapshot</h3>
+              </div>
+            </div>
+            <div id="portfolioPanel" class="empty-state">
+              After you connect a wallet, Pocket Yield will read your LI.FI Earn positions here.
+            </div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Decision Board / 决策看板</p>
+              <h3>How the three profiles compare</h3>
+            </div>
+          </div>
+          <div id="comparisonTable" class="comparison-table"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Live market canvas / 市场画布</p>
+              <h3>Other high-signal vaults we surfaced</h3>
+            </div>
+          </div>
+          <div id="showcaseGrid" class="showcase-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-kicker">Judge Lens / 评审视角</p>
+              <h3>Where the LI.FI stack shows up</h3>
+            </div>
+          </div>
+          <div id="judgeGrid" class="judge-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

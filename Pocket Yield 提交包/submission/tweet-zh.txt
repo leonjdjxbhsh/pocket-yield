@@ -1,0 +1,15 @@
+Pocket Yield：把 DeFi 收益做成“像存钱一样简单”的体验。
+
+用户不用先理解 vault、bridge、route，只需要选择自己的风险偏好。Pocket Yield 会基于实时 LI.FI Earn 数据推荐金库，并在执行前把 Composer 路由翻译成人话。
+
+参赛赛道：DeFi UX Challenge
+
+Demo：
+[填入 demo 链接]
+
+Repo：
+[填入仓库链接]
+
+使用了 LI.FI Earn 的发现与持仓能力，以及 LI.FI Composer 的执行能力。
+
+@lifiprotocol @brucexu_eth
